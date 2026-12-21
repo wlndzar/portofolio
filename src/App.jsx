@@ -2,6 +2,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
 import Gallery from './components/Gallery'
+import Skills from './components/Skills'
 
 export default function App() {
   return (
@@ -11,7 +12,8 @@ export default function App() {
         <Hero />
         <About />
         <Gallery />
-        {/* Tahap berikutnya: Skills, Works, Footer */}
+        <Skills />
+        {/* Tahap berikutnya: Works, Footer */}
       </main>
     </>
   )
