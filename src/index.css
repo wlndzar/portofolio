@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kertas: #F6F5F1;
+  --color-tinta: #141414;
+  --color-abu: #6E6D68;
+  --color-garis: #E3E1DA;
+  --color-glow: #C4D2FF;
+  --color-hijau: #CDEB8B;
+  --color-jingga: #F5AC7A;
+  --color-biru: #A9C4FF;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Geist", Inter, system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-kertas); color: var(--color-tinta); font-family: var(--font-sans); }
+
+.kaca {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 20px 50px rgba(20, 20, 20, 0.06);
+}
+
+@keyframes putar { to { transform: rotate(360deg); } }
+@keyframes melayang { 50% { transform: translateY(-8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
