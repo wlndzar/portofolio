@@ -1,3 +1,4 @@
+import JudulBesar from './JudulBesar'
 import { motion } from 'framer-motion'
 import FotoHP from './FotoHP'
 
@@ -14,13 +15,10 @@ const FOTO = [
 
 export default function Gallery() {
   return (
-    <section id="galeri" className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-      <p className="text-sm text-abu">Galeri</p>
-      <h2 className="mt-2 max-w-xl font-serif text-[clamp(2rem,4vw,3rem)] leading-tight">
-        Sedikit cerita <em>lewat foto.</em>
-      </h2>
-
-      <div className="mt-10 grid auto-rows-[clamp(130px,38vw,200px)] grid-cols-2 gap-2 md:auto-rows-[clamp(150px,17vw,230px)] md:grid-cols-5">
+    <section id="galeri" className="py-24 md:py-32">
+      <JudulBesar ukuran="text-[clamp(2.75rem,11vw,9.5rem)]">Sedikit cerita lewat foto</JudulBesar>
+      <div className="mx-auto mt-12 max-w-6xl px-6">
+      <div className="grid auto-rows-[clamp(130px,38vw,200px)] grid-cols-2 gap-2 md:auto-rows-[clamp(150px,17vw,230px)] md:grid-cols-5">
         {FOTO.map((f, i) => (
           <motion.div
             key={f.n}
@@ -40,6 +38,7 @@ export default function Gallery() {
           </motion.div>
         ))}
       </div>
+    </div>
     </section>
   )
 }

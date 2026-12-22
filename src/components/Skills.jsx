@@ -1,3 +1,4 @@
+import JudulBesar from './JudulBesar'
 import { useEffect, useRef, useState } from 'react'
 import { animate, motion, useInView } from 'framer-motion'
 import { SKILLS } from '../data/skills'
@@ -70,15 +71,13 @@ function KartuSkill({ s, i }) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="mx-auto max-w-6xl px-6 py-24 md:py-32">
-      <p className="text-sm text-abu">Skills</p>
-      <h2 className="mt-2 max-w-xl font-serif text-[clamp(2rem,4vw,3rem)] leading-tight">
-        Skill dan <em>alat kerjaku.</em>
-      </h2>
-
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <section id="skills" className="py-24 md:py-32">
+      <JudulBesar ukuran="text-[clamp(3rem,15vw,13rem)]">Knowledge</JudulBesar>
+      <div className="mx-auto mt-12 max-w-6xl px-6">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {SKILLS.map((s, i) => <KartuSkill key={s.nama} s={s} i={i} />)}
       </div>
+    </div>
     </section>
   )
 }

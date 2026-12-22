@@ -1,16 +1,25 @@
+import { useState } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { FiCode, FiStar, FiBookOpen, FiBook } from 'react-icons/fi'
 import FotoHP from './FotoHP'
 import useMengetik from '../hooks/useMengetik'
 
-// Ganti kata-kata ini sesukamu
-const KATA = ['yang rapi.', 'yang bermanfaat.', 'yang bikin senyum.']
+// Kata setelah "Aku adalah ..." (ganti sesukamu)
+const KATA = ['programmer muda.', 'santri.', "penghafal Al-Qur'an.", 'selalu belajar.']
 
 const KARTU = [
   { ikon: FiCode, warna: 'bg-hijau', judul: 'Web developer', isi: 'HTML, CSS, Python', pos: 'md:top-[24%] md:left-[5%]', depth: 70 },
-  { ikon: FiStar, warna: 'bg-jingga', judul: 'Karya terbaru', isi: 'NEO RECIPES', pos: 'md:top-[30%] md:right-[6%]', depth: -55 },
-  { ikon: FiBookOpen, warna: 'bg-biru', judul: 'Web Sekolah', isi: 'STUDY PLANNER', pos: 'md:bottom-[20%] md:left-[9%]', depth: -40 },
-  { ikon: FiBook, warna: 'bg-hijau', judul: 'Karya baru', isi: 'SIPUSTAKA', pos: 'md:bottom-[15%] md:right-[8%]', depth: 60 },
+  { ikon: FiStar, warna: 'bg-jingga', judul: 'Karya', isi: 'SIPUSTAKA', pos: 'md:top-[30%] md:right-[6%]', depth: -55 },
+  { ikon: FiBookOpen, warna: 'bg-biru', judul: 'Karya Terbaru', isi: 'Study Planner', pos: 'md:bottom-[20%] md:left-[9%]', depth: -40 },
+  { ikon: FiBook, warna: 'bg-hijau', judul: 'Karya Terbaru', isi: 'Neo Recipes', pos: 'md:bottom-[15%] md:right-[8%]', depth: 60 },
+]
+
+// Garis lengkung tipis dari tengah ke tiap kartu (hanya di laptop)
+const GARIS = [
+  'M50 50 C 38 38, 28 30, 14 31',
+  'M50 50 C 62 40, 74 36, 88 37',
+  'M50 50 C 40 62, 28 74, 17 73',
+  'M50 50 C 62 62, 74 80, 86 78',
 ]
 
 function Kartu({ k, mx, my, i }) {
@@ -38,6 +47,7 @@ function Kartu({ k, mx, my, i }) {
 }
 
 export default function Hero() {
+  const [warna, setWarna] = useState(false)
   const rx = useMotionValue(0)
   const ry = useMotionValue(0)
   const mx = useSpring(rx, { stiffness: 60, damping: 18 })
@@ -58,11 +68,23 @@ export default function Hero() {
       onMouseLeave={() => { rx.set(0); ry.set(0) }}
       className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_50%_40%,#ffffff,#E9E7E0)]"
     >
-      {/* Foto background: taruh fotomu di public/foto/hero.jpg */}
+      {/* Foto background: public/foto/hero.jpg */}
       <motion.div style={{ x: bgX, y: bgY }} className="absolute -inset-10">
-        <FotoHP src="/foto/hero.jpg" alt="Foto Muna Dzar Wildan Kautsar" className="h-full w-full object-cover" />
+        <FotoHP src="/foto/hero.jpg" alt="Foto Muna Dzar Wildan Kautsar" onGanti={setWarna} className="h-full w-full object-cover" />
       </motion.div>
-      <div className="pointer-events-none absolute inset-0 bg-kertas/75" />
+      <div className={`pointer-events-none absolute inset-0 bg-kertas transition-opacity duration-700 ${warna ? 'opacity-[0.15]' : 'opacity-75'}`} />
+
+      {/* Garis lengkung penghubung kartu */}
+      <svg
+        className="pointer-events-none absolute inset-0 z-0 hidden h-full w-full text-abu/40 md:block [mask-image:radial-gradient(ellipse_at_center,transparent_22%,black_60%)]"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        {GARIS.map((d) => (
+          <path key={d} d={d} fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        ))}
+      </svg>
 
       {/* Badge putar */}
       <div className="pointer-events-none absolute right-6 top-28 z-10 hidden h-28 w-28 sm:block md:right-16">
@@ -78,21 +100,21 @@ export default function Hero() {
       </div>
 
       {/* Teks utama */}
-      <div className="pointer-events-none relative z-10 mx-auto max-w-3xl px-6 pb-10 pt-32 text-center">
+      <div className="pointer-events-none relative z-10 mx-auto max-w-4xl px-6 pb-10 pt-32 text-center">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="font-serif text-[clamp(2.6rem,7vw,5.5rem)] leading-none tracking-tight"
+          className="font-serif text-[clamp(2.4rem,6.5vw,5rem)] leading-[1.02] tracking-tight"
         >
-          Membangun web
-          <em className="block min-h-[1em] text-abu">
-            {teks}
-            <span className="ml-1 inline-block h-[0.8em] w-[2px] animate-pulse bg-tinta align-middle" />
-          </em>
+          Halo, namaku <span className="block">Muna Dzar Wildan Kautsar</span>
         </motion.h1>
+        <p className="mt-5 min-h-[1.3em] font-serif text-[clamp(1.5rem,3.5vw,2.5rem)] italic text-abu">
+          Aku adalah {teks}
+          <span className="ml-1 inline-block h-[0.8em] w-[2px] animate-pulse bg-tinta align-middle" />
+        </p>
         <p className="mx-auto mt-6 max-w-md text-abu">
-          Saya Muna Dzar Wildan Kautsar, programmer muda dari Indonesia yang suka merapikan ide menjadi tampilan web yang nyaman dipakai.
+          Programmer muda dari Indonesia yang suka merapikan ide menjadi tampilan web yang nyaman dipakai.
         </p>
         <div className="pointer-events-auto mt-8 flex flex-wrap justify-center gap-3">
           <a href="#works" className="rounded-full bg-tinta px-6 py-3 text-sm text-white transition hover:-translate-y-0.5">Lihat karya</a>
@@ -105,8 +127,6 @@ export default function Hero() {
         {KARTU.map((k, i) => <Kartu key={k.judul} k={k} mx={mx} my={my} i={i} />)}
       </div>
 
-      <p className="absolute bottom-6 left-6 z-10 hidden text-sm text-abu md:block">4 karya · 3 ringkasan kitab · 2 juz</p>
-      <p className="absolute bottom-6 right-6 z-10 hidden font-serif text-lg italic text-abu md:block">Rapi di kode, tenang di hati.</p>
     </section>
   )
 }

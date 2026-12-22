@@ -1,9 +1,14 @@
 import { useState } from 'react'
 
 // Gambar hitam putih. Klik untuk warna asli, klik lagi untuk kembali.
-export default function FotoHP({ src, alt, className = '', ...rest }) {
+export default function FotoHP({ src, alt, className = '', onGanti, ...rest }) {
   const [warna, setWarna] = useState(false)
-  const ganti = () => setWarna((w) => !w)
+
+  const ganti = () => {
+    const baru = !warna
+    setWarna(baru)
+    onGanti?.(baru)
+  }
 
   return (
     <img
@@ -20,7 +25,7 @@ export default function FotoHP({ src, alt, className = '', ...rest }) {
         }
       }}
       onError={(e) => { e.currentTarget.style.display = 'none' }}
-      className={`cursor-pointer transition-[filter] duration-700 ${warna ? 'grayscale-0' : 'grayscale'} ${className}`}
+      className={`cursor-pointer transition-[filter] duration-700 ${warna ? 'grayscale-0 saturate-[1.2]' : 'grayscale'} ${className}`}
       {...rest}
     />
   )
